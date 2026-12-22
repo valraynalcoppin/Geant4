@@ -13,3 +13,6 @@ file(GLOB sources ${PROJECT_SOURCE_DIR}/src/*.cc)
 add_executable(MonProjet main.cc ${sources})
 
 target_link_libraries(MonProjet ${Geant4_LIBRARIES})
+
+file(MAKE_DIRECTORY "${PROJECT_SOURCE_DIR}/results")
+target_compile_definitions(MonProjet PRIVATE BRAGG_CSV="${PROJECT_SOURCE_DIR}/results/profil_bragg.csv")

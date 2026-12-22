@@ -1,13 +1,15 @@
-
 import csv
+from pathlib import Path
 import matplotlib.pyplot as plt
+
+projet = Path(__file__).resolve().parent
 
 # Listes pour stocker les données
 profondeur = []
 energie = []
 
 # Lecture du fichier CSV
-with open("profil_bragg.csv", "r") as fichier:
+with open(projet / "results" / "profil_bragg.csv", "r") as fichier:
     lecteur = csv.DictReader(fichier)
 
     for ligne in lecteur:
@@ -31,5 +33,6 @@ plt.grid(True, linestyle="--", alpha=0.5)
 plt.tight_layout()
 
 # Enregistrement et affichage
-plt.savefig("graphique_bragg.png", dpi=300)
+(projet / "figures").mkdir(exist_ok=True)
+plt.savefig(projet / "figures" / "graphique_bragg.png", dpi=300)
 plt.show()

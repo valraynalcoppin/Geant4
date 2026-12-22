@@ -70,7 +70,7 @@ void ResultsSimu::EndOfRunAction(const G4Run* run)
           << G4endl;
     }
 
-    std::ofstream file("profil_bragg.csv");
+    std::ofstream file(BRAGG_CSV);
     if (!file.is_open())
     {
         G4cout << "Erreur lors de la creation du fichier" << G4endl;
